@@ -9,21 +9,53 @@ export default function Login() {
   const handleLogin = async (e) => {
     e.preventDefault()
     setLoading(true)
-    const { error } = await supabase.auth.signInWithPassword({ email, password })
+
+    const { error } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    })
+
     setLoading(false)
-    if (error) alert(error.message)
-    else document.getElementById('login-modal').close()
+
+    if (error) {
+      alert(error.message)
+    } else {
+      document.getElementById('login-modal').close()
+    }
+  }
+
+  const closeModal = () => {
+    document.getElementById('login-modal').close()
   }
 
   return (
-    <dialog id="login-modal">
-      <h2>Login to ShopKart</h2>
-      <form onSubmit={handleLogin}>
-        <input type="email" placeholder="Email" value={email} onChange={e => setEmail(e.target.value)} required />
-        <input type="password" placeholder="Password" value={password} onChange={e => setPassword(e.target.value)} required />
-        <button type="submit" disabled={loading}>{loading ? 'Logging in...' : 'Login'}</button>
+    <dialog id="login-modal" className="auth-modal">
+      <div className="modal-header">
+        <h2>Login to ShopKart</h2>
+        <button className="close-btn" onClick={closeModal}>×</button>
+      </div>
+
+      <form onSubmit={handleLogin} className="auth-form">
+        <input
+          type="email"
+          placeholder="Email address"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          required
+          autoFocus
+        />
+        <input
+          type="password"
+          placeholder="Password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          required
+        />
+
+        <button type="submit" disabled={loading} className="submit-btn">
+          {loading ? 'Logging in...' : 'Login'}
+        </button>
       </form>
-      <button className="close-btn" onClick={() => document.getElementById('login-modal').close()}>Close</button>
     </dialog>
   )
 }

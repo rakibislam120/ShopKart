@@ -10,44 +10,58 @@ export default function Signup() {
   const handleSignup = async (e) => {
     e.preventDefault()
     setLoading(true)
-    const { error } = await supabase.auth.signUp({ email, password })
+
+    const { error } = await supabase.auth.signUp({
+      email,
+      password,
+    })
+
     setLoading(false)
-    if (error) alert(error.message)
-    else alert('Check your email! Confirmation link sent')
+
+    if (error) {
+      alert(error.message)
+    } else {
+      alert('Check your email! We sent you a confirmation link.')
+      document.getElementById('signup-modal').close()
+    }
+  }
+
+  const closeModal = () => {
+    document.getElementById('signup-modal').close()
   }
 
   return (
-    <dialog id="signup-modal" style={{ border: 'none', borderRadius: '10px', padding: '30px', width: '400px' }}>
-      <h2 style={{ marginBottom: '20px' }}>Sign Up</h2>
-      <form onSubmit={handleSignup}>
+    <dialog id="signup-modal" className="auth-modal">
+      <div className="modal-header">
+        <h2>Create Account</h2>
+        <button className="close-btn" onClick={closeModal}>
+          ×
+        </button>
+      </div>
+
+      <form onSubmit={handleSignup} className="auth-form">
         <input
           type="email"
-          placeholder="Your Email"
+          placeholder="Email address"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           required
-          style={{ width: '100%', padding: '12px', marginBottom: '15px', borderRadius: '5px', border: '1px solid #ccc' }}
+          autoFocus
         />
+
         <input
           type="password"
-          placeholder="Password (min 6 char)"
+          placeholder="Password (min. 6 characters)"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           required
-          style={{ width: '100%', padding: '12px', marginBottom: '20px', borderRadius: '5px', border: '1px solid #ccc' }}
+          minLength={6}
         />
-        <button
-          type="submit"
-          disabled={loading}
-          style={{ width: '100%', padding: '12px', background: '#fb641b', color: 'white', border: 'none', borderRadius: '5px' }}
-        >
-          {loading ? 'Loading...' : 'Sign Up'}
+
+        <button type="submit" disabled={loading} className="submit-btn">
+          {loading ? 'Creating Account...' : 'Sign Up'}
         </button>
       </form>
-      <br />
-      <button onClick={() => document.getElementById('signup-modal').close()} style={{ color: 'red' }}>
-        Close
-      </button>
     </dialog>
   )
 }

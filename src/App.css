@@ -1,18 +1,32 @@
-/* src/App.css – Ultimate Premium E-commerce UI 2025 */
+/* src/App.css */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: 'Inter', sans-serif; background: #f5f5f7; color: #1d1d1f; }
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
+body {
+  font-family: 'Inter', sans-serif;
+  background: #f5f5f7;
+  color: #1d1d1f;
+  line-height: 1.5;
+}
+
+/* Header */
 .header {
   background: #fff;
   padding: 12px 0;
-  box-shadow: 0 2px 20px rgba(0,0,0,0.08);
   position: sticky;
   top: 0;
   z-index: 1000;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.08);
   border-bottom: 1px solid #e0e0e0;
 }
+
 .header .container {
   max-width: 1400px;
   margin: 0 auto;
@@ -22,6 +36,7 @@ body { font-family: 'Inter', sans-serif; background: #f5f5f7; color: #1d1d1f; }
   justify-content: space-between;
   gap: 30px;
 }
+
 .logo {
   font-size: 32px;
   font-weight: 800;
@@ -29,7 +44,11 @@ body { font-family: 'Inter', sans-serif; background: #f5f5f7; color: #1d1d1f; }
   text-decoration: none;
   letter-spacing: -1px;
 }
-.logo span { color: #ff3b30; }
+
+.logo span {
+  color: #ff3b30;
+}
+
 .search-bar {
   flex: 1;
   max-width: 680px;
@@ -39,40 +58,142 @@ body { font-family: 'Inter', sans-serif; background: #f5f5f7; color: #1d1d1f; }
   display: flex;
   box-shadow: inset 0 1px 4px rgba(0,0,0,0.05);
 }
+
 .search-bar input {
   flex: 1;
   padding: 16px 20px;
   border: none;
-  outline: none;
   background: transparent;
   font-size: 15px;
+  outline: none;
 }
+
 .search-bar button {
   background: #ff3b30;
   color: white;
   border: none;
-  padding: 0 28px;
-  cursor: pointer;
+  padding: 0 32px;
   font-weight: 600;
-  transition: 0.3s;
+  cursor: pointer;
+  transition: background 0.3s;
 }
-.search-bar button:hover { background: #e6332a; }
 
-.auth-section { display: flex; align-items: center; gap: 16px; }
-.login-btn, .signup-btn {
+.search-bar button:hover {
+  background: #e6332a;
+}
+
+/* Auth Buttons (Guest) */
+.auth-section {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.login-btn,
+.signup-btn {
   padding: 10px 24px;
   border-radius: 12px;
   font-weight: 600;
   cursor: pointer;
-  transition: 0.3s;
+  transition: all 0.3s;
 }
-.login-btn { background: transparent; color: #000; border: 2px solid #000; }
-.login-btn:hover { background: #000; color: white; }
-.signup-btn { background: #ff3b30; color: white; border: none; }
-.signup-btn:hover { background: #e6332a; }
 
-.container { max-width: 1400px; margin: 40px auto; padding: 0 24px; }
-.welcome-text {
+.login-btn {
+  background: transparent;
+  color: #000;
+  border: 2px solid #000;
+}
+
+.login-btn:hover {
+  background: #000;
+  color: white;
+}
+
+.signup-btn {
+  background: #ff3b30;
+  color: white;
+  border: none;
+}
+
+.signup-btn:hover {
+  background: #e6332a;
+}
+
+/* User Menu (Logged in) */
+.user-menu {
+  position: relative;
+}
+
+.user-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #000;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 50px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  background: #ff3b30;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.dropdown {
+  position: absolute;
+  top: 64px;
+  right: 0;
+  background: white;
+  min-width: 240px;
+  border-radius: 16px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+  overflow: hidden;
+}
+
+.dropdown-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.dropdown-header .name {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.dropdown-header .email {
+  font-size: 13px;
+  color: #666;
+  margin-top: 4px;
+}
+
+.logout-btn {
+  width: 100%;
+  padding: 16px 20px;
+  background: #ff3b30;
+  color: white;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Main Layout */
+.container {
+  max-width: 1400px;
+  margin: 40px auto;
+  padding: 0 24px;
+}
+
+.page-title {
   text-align: center;
   font-size: 42px;
   font-weight: 700;
@@ -82,39 +203,50 @@ body { font-family: 'Inter', sans-serif; background: #f5f5f7; color: #1d1d1f; }
   -webkit-text-fill-color: transparent;
 }
 
-/* Premium Cards */
+/* Products Grid */
+.products-section {
+  padding: 20px 0;
+}
+
 .products-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 32px;
 }
-.product-card-final {
+
+.product-card {
   background: white;
   border-radius: 20px;
   overflow: hidden;
   box-shadow: 0 10px 30px rgba(0,0,0,0.08);
   transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
-  position: relative;
 }
-.product-card-final:hover {
+
+.product-card:hover {
   transform: translateY(-16px);
   box-shadow: 0 30px 60px rgba(0,0,0,0.18);
 }
-.product-image {
+
+.product-thumb {
   height: 280px;
   background: #fafafa;
   position: relative;
   overflow: hidden;
 }
-.product-image img {
+
+.product-thumb img {
   width: 100%;
   height: 100%;
   object-fit: contain;
   padding: 20px;
-  transition: 0.5s;
+  transition: transform 0.5s;
 }
-.product-card-final:hover img { transform: scale(1.12); }
-.discount-tag {
+
+.product-card:hover img {
+  transform: scale(1.12);
+}
+
+.discount-badge {
   position: absolute;
   top: 16px;
   left: 16px;
@@ -124,22 +256,27 @@ body { font-family: 'Inter', sans-serif; background: #f5f5f7; color: #1d1d1f; }
   border-radius: 30px;
   font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.5px;
 }
-.product-info-final { padding: 24px; }
-.product-info-final h3 {
+
+.product-details {
+  padding: 24px;
+}
+
+.product-title {
   font-size: 18px;
-  margin-bottom: 12px;
   font-weight: 600;
   line-height: 1.4;
+  margin-bottom: 12px;
 }
-.rating-sold {
+
+.rating-info {
   display: flex;
   align-items: center;
   gap: 12px;
   margin: 12px 0;
   font-size: 14px;
 }
+
 .rating {
   background: #00d26a;
   color: white;
@@ -148,13 +285,19 @@ body { font-family: 'Inter', sans-serif; background: #f5f5f7; color: #1d1d1f; }
   font-weight: 700;
   font-size: 13px;
 }
-.price-final {
+
+.sold-count {
+  color: #666;
+}
+
+.price {
   font-size: 28px;
   font-weight: 800;
   color: #000;
   margin: 16px 0;
 }
-.add-to-cart-final {
+
+.add-to-cart-btn {
   width: 100%;
   padding: 16px;
   background: #000;
@@ -164,38 +307,73 @@ body { font-family: 'Inter', sans-serif; background: #f5f5f7; color: #1d1d1f; }
   font-weight: 700;
   font-size: 16px;
   cursor: pointer;
-  transition: 0.3s;
+  transition: background 0.3s;
 }
-.add-to-cart-final:hover { background: #1a1a1a; }
 
-/* Modal */
-dialog {
+.add-to-cart-btn:hover {
+  background: #1a1a1a;
+}
+
+/* Auth Modals */
+.auth-modal {
+  border: none;
+  border-radius: 20px;
+  padding: 40px;
+  width: 460px;
+  max-width: 92vw;
+  box-shadow: 0 20px 80px rgba(0,0,0,0.3);
   position: fixed;
   top: 50% !important;
   left: 50% !important;
   transform: translate(-50%, -50%) !important;
-  margin: 0;
-  border: none;
-  border-radius: 20px;
-  box-shadow: 0 20px 80px rgba(0,0,0,0.3);
-  padding: 40px;
-  width: 460px;
-  max-width: 92vw;
-  background: white;
 }
-dialog::backdrop { background: rgba(0,0,0,0.85); backdrop-filter: blur(12px); }
-dialog h2 { font-size: 28px; margin-bottom: 30px; text-align: center; font-weight: 700; }
-dialog input {
+
+.auth-modal::backdrop {
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(12px);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.modal-header h2 {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 28px;
+  color: #888;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-form input {
   width: 100%;
   padding: 16px 20px;
   margin: 12px 0;
   border: 2px solid #e0e0e0;
   border-radius: 14px;
   font-size: 16px;
-  transition: 0.3s;
+  transition: border-color 0.3s;
 }
-dialog input:focus { border-color: #ff3b30; outline: none; }
-dialog button[type="submit"] {
+
+.auth-form input:focus {
+  outline: none;
+  border-color: #ff3b30;
+}
+
+.submit-btn {
   width: 100%;
   padding: 16px;
   background: #ff3b30;
@@ -206,13 +384,14 @@ dialog button[type="submit"] {
   font-size: 17px;
   cursor: pointer;
   margin-top: 10px;
+  transition: background 0.3s;
 }
-dialog .close-btn {
-  background: none;
-  border: none;
-  color: #888;
-  margin-top: 20px;
-  cursor: pointer;
-  font-size: 15px;
-  width: 100%;
+
+.submit-btn:hover {
+  background: #e6332a;
+}
+
+.submit-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
 }
